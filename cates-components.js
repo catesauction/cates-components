@@ -71,6 +71,28 @@ document.addEventListener("DOMContentLoaded", function(){
     });
     console.log('✓ Accordion initialized');
   }
+
+  // ==========================================
+// HORIZONTAL PROCESS STEPPER
+// ==========================================
+if ($('.cates-horizontal-step').length > 0) {
+  $('.cates-horizontal-step').on('click', function() {
+    var stepNum = $(this).data('step');
+    
+    // Update active step
+    $('.cates-horizontal-step').removeClass('active');
+    $(this).addClass('active');
+    
+    // Update active content
+    $('.cates-horizontal-content').removeClass('active');
+    $('.cates-horizontal-content[data-step="' + stepNum + '"]').addClass('active');
+    
+    // Update active image
+    $('.cates-horizontal-image').removeClass('active');
+    $('.cates-horizontal-image[data-step="' + stepNum + '"]').addClass('active');
+  });
+  console.log('✓ Horizontal process stepper initialized');
+}
   
   // ==========================================
   // ANIMATED STATS COUNTER
